@@ -28,6 +28,12 @@ def prediction() -> str:
         raise ValueError("prediction contains a double space")
     if not line.isascii():
         raise ValueError("plain-text prediction should stay plain ASCII")
+    if not line.startswith("In 2030 "):
+        raise ValueError("prediction should open with 'In 2030 '")
+    if " will " not in line:
+        raise ValueError("prediction needs future tense ('will')")
+    if line[-1] not in ".!?":
+        raise ValueError("prediction must end with terminal punctuation")
     return line
 
 
